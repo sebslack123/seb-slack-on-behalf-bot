@@ -1,0 +1,61 @@
+display_information:
+  name: On Behalf Bot
+  description: Post messages on behalf of executives and leaders
+  background_color: "#2C5282"
+  long_description: |
+    On Behalf Bot allows authorized users (executive assistants, communications teams)
+    to post messages on behalf of executives and leaders. Features include scheduled
+    posting, approval workflows, and comprehensive audit logging.
+
+features:
+  app_home:
+    home_tab_enabled: true
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: On Behalf Bot
+    always_online: true
+  shortcuts:
+    - name: Post on Behalf
+      type: global
+      callback_id: global_obo_shortcut
+      description: Open the On Behalf Bot composer
+    - name: On Behalf Bot
+      type: message
+      callback_id: obo_message_action
+      description: Post, edit, or reply to this message via On Behalf Bot
+  slash_commands:
+    - command: /obo
+      description: Open the On Behalf Bot message composer
+      usage_hint: "[help | edit | export]"
+      should_escape: false
+
+oauth_config:
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - chat:write.public
+      - files:write
+      - files:read
+      - channels:read
+      - groups:read
+      - im:read
+      - im:write
+      - im:history
+      - users:read
+    user:
+      - chat:write
+      - files:write
+      - channels:join
+
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_home_opened
+      - message.im
+  interactivity:
+    is_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

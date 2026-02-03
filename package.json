@@ -1,0 +1,38 @@
+{
+  "name": "on-behalf-bot",
+  "version": "1.0.0",
+  "description": "Slack app for posting messages on behalf of executives and leaders",
+  "main": "dist/app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/app.ts",
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "test": "vitest",
+    "db:migrate": "tsx src/database/migrate.ts"
+  },
+  "keywords": [
+    "slack",
+    "bot",
+    "on-behalf-of"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@slack/bolt": "^3.17.0",
+    "@slack/web-api": "^6.11.0",
+    "@types/express": "^5.0.6",
+    "dotenv": "^16.4.0",
+    "express": "^5.2.1",
+    "sql.js": "^1.10.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/sql.js": "^1.4.0",
+    "@types/uuid": "^9.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  }
+}
