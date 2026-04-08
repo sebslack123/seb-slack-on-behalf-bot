@@ -29,6 +29,9 @@ features:
       description: Open the On Behalf Bot message composer
       usage_hint: "[help | edit | export]"
       should_escape: false
+    - command: /hello
+      description: Say hello!
+      should_escape: false
 
 oauth_config:
   scopes:

@@ -9,6 +9,7 @@ import { usersRepository } from './database/repositories/users.js';
 
 // Import listeners
 import { registerCommands } from './listeners/commands/obo.js';
+import { registerHelloCommand } from './listeners/commands/hello.js';
 import { registerShortcuts } from './listeners/shortcuts/message-actions.js';
 import { registerGlobalShortcut } from './listeners/shortcuts/global.js';
 import { registerViewSubmissions } from './listeners/views/composer-modal.js';
@@ -39,6 +40,7 @@ async function main() {
 
   // Register all listeners
   registerCommands(app);
+  registerHelloCommand(app);
   registerShortcuts(app);
   registerGlobalShortcut(app);
   registerViewSubmissions(app);
